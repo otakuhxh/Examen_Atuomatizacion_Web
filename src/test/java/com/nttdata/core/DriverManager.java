@@ -8,11 +8,14 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.WebElement;
+import java.time.Duration;
 
 public class DriverManager {
     private static WebDriver driver;
     private static Scenario scenario;
-
+    private static WebDriverWait wait;
     public static WebDriver getDriver() {
         return driver;
     }
@@ -65,5 +68,24 @@ public class DriverManager {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public static WebDriverWait getWait() {
+        if (wait == null) {
+            wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        }
+        return wait;
+    }
+
+    public static void esperaMilisegundos(long milisegundos) {
+        try {
+            Thread.sleep(milisegundos);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public static void scrollToElement(WebElement element){
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView(true);", element);
     }
 }

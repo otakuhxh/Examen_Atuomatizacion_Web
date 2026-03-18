@@ -1,14 +1,10 @@
 package com.nttdata.page;
 
-import com.nttdata.core.DriverManager;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
-
-    //Localizadores de elementos
-    public static By userInput = By.id("user-name");
-    public static By passInput = By.id("password");
-    public static By loginButton = By.id("login-button");
-
+    public static By emailInput = By.cssSelector("input[name='email']");
+    public static By passwordInput = By.cssSelector("input[name='password']");
+    public static By loginButton = By.cssSelector("button#submit-login");
+    public static By errorMessage = By.cssSelector(".alert-danger");
 }
